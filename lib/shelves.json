@@ -1,0 +1,278 @@
+{
+  "music": [
+    {
+      "title": "Get Lucky",
+      "subtitle": "Daft Punk, Pharrell Williams & Nile Rodgers",
+      "detail": "Random Access Memories",
+      "image": "/shelf/get-lucky.jpg",
+      "url": "https://music.apple.com/us/album/get-lucky/617154241?i=617154366&uo=4",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a5/85/57a585aa-f1bc-7619-881b-f8a04a5541d5/mzaf_6906185026678279401.plus.aac.p.m4a"
+    },
+    {
+      "title": "Yellow",
+      "subtitle": "Coldplay",
+      "detail": "Parachutes",
+      "image": "/shelf/yellow.jpg",
+      "url": "https://music.apple.com/us/album/yellow/1122782080?i=1122782283&uo=4",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f3/1a/66f31a76-a6ed-cb4c-f353-23310a7ae9a8/mzaf_10593596652344378873.plus.aac.p.m4a"
+    },
+    {
+      "title": "Blinding Lights (Remix)",
+      "subtitle": "The Weeknd & ROSALÍA",
+      "detail": "Blinding Lights (Remix) - Single",
+      "image": "/shelf/blinding-lights.jpg",
+      "url": "https://music.apple.com/us/album/blinding-lights-remix/1542842760?i=1542842761&uo=4",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/73/ca/1273ca46-233a-5331-189b-25ac1d656533/mzaf_976341070785891411.plus.aac.p.m4a"
+    },
+    {
+      "title": "Adventure of a Lifetime",
+      "subtitle": "Coldplay",
+      "image": "/shelf/adventure-of-a-lifetime.jpg",
+      "url": "https://music.apple.com/us/album/adventure-of-a-lifetime/1053933969?i=1053934846&uo=4",
+      "detail": "A Head Full of Dreams",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/df/83/e8df830f-e6b4-e1df-863e-7c7a9b56b642/mzaf_4564048335141026337.plus.aac.p.m4a"
+    },
+    {
+      "title": "Instant Crush",
+      "subtitle": "Daft Punk & Julian Casablancas",
+      "image": "/shelf/instant-crush.jpg",
+      "url": "https://music.apple.com/us/album/instant-crush/617154241?i=617154362&uo=4",
+      "detail": "Random Access Memories",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/1e/c2/dc1ec21b-96a0-470c-ee89-2b09346fa847/mzaf_7827098614541126525.plus.aac.p.m4a"
+    },
+    {
+      "title": "Midnight City",
+      "subtitle": "M83",
+      "image": "/shelf/midnight-city.jpg",
+      "url": "https://music.apple.com/us/album/midnight-city/1674216738?i=1674217008&uo=4",
+      "detail": "Hurry up, We're Dreaming",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/a2/d3/74a2d361-c6bb-9880-a8d1-d999833d2891/mzaf_15783493292556356203.plus.aac.p.m4a"
+    },
+    {
+      "title": "Borderline",
+      "subtitle": "Tame Impala",
+      "image": "/shelf/borderline.jpg",
+      "url": "https://music.apple.com/us/album/borderline/1497230760?i=1497230972&uo=4",
+      "detail": "The Slow Rush",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/b6/05/e5b605d9-5a44-e981-d9be-2c434cb61de4/mzaf_16402977899153564031.plus.aac.p.m4a"
+    },
+    {
+      "title": "Intro",
+      "subtitle": "The xx",
+      "image": "/shelf/intro.jpg",
+      "url": "https://music.apple.com/us/album/intro/1850810462?i=1850810463&uo=4",
+      "detail": "xx",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/1d/e9/4a1de930-f0f2-484c-eea9-7d46bcd89de8/mzaf_11582686532983847296.plus.aac.p.m4a"
+    },
+    {
+      "title": "Nightcall",
+      "subtitle": "Kavinsky",
+      "image": "/shelf/nightcall.jpg",
+      "url": "https://music.apple.com/us/album/nightcall/1442447952?i=1442447970&uo=4",
+      "detail": "Nightcall",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/45/fb/d245fbf9-8570-fdc0-5e6b-aa528c130486/mzaf_11947081694159530687.plus.aac.p.m4a"
+    },
+    {
+      "title": "Mitwa",
+      "subtitle": "Caralisa Monteiro, Shafqat Amanat Ali, Shankar Mahadevan & Shankar Ehsaan Loy",
+      "image": "/shelf/mitwa.jpg",
+      "url": "https://music.apple.com/in/album/mitwa/305752278?i=305752291&uo=4",
+      "detail": "Kabhi Alvida Naa Kehna",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/02/7a/63027ac1-a9ff-4a4f-89e6-898a07e87d16/mzaf_16753147854056041525.plus.aac.p.m4a"
+    },
+    {
+      "title": "Tere Naina",
+      "subtitle": "Shankar Ehsaan Loy & Shafqat Amanat Ali",
+      "image": "/shelf/tere-naina.jpg",
+      "url": "https://music.apple.com/in/album/tere-naina/1569776324?i=1569776328&uo=4",
+      "detail": "My Name Is Khan",
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/42/2b/55422baa-89f3-d159-9faf-2413ff1f6488/mzaf_3621417357428120908.plus.aac.p.m4a"
+    }
+  ],
+  "books": [
+    {
+      "title": "Atomic Habits",
+      "subtitle": "James Clear",
+      "image": "/shelf/atomic-habits.jpg",
+      "url": "https://openlibrary.org/isbn/9780735211292"
+    },
+    {
+      "title": "The Hobbit",
+      "subtitle": "J. R. R. Tolkien",
+      "image": "/shelf/the-hobbit.jpg",
+      "url": "https://openlibrary.org/isbn/9780547928227"
+    },
+    {
+      "title": "The Martian",
+      "subtitle": "Andy Weir",
+      "image": "/shelf/the-martian.jpg",
+      "url": "https://openlibrary.org/isbn/9780553418026"
+    },
+    {
+      "title": "Deep Work",
+      "subtitle": "Cal Newport",
+      "image": "/shelf/deep-work.jpg",
+      "url": "https://books.apple.com/us/book/deep-work/id991831052?uo=4"
+    },
+    {
+      "title": "Project Hail Mary",
+      "subtitle": "Andy Weir",
+      "image": "/shelf/project-hail-mary.jpg",
+      "url": "https://books.apple.com/us/book/project-hail-mary/id1526997052?uo=4"
+    },
+    {
+      "title": "The Fellowship Of The Ring",
+      "subtitle": "J. R. R. Tolkien",
+      "image": "/shelf/the-fellowship-of-the-ring.jpg",
+      "url": "https://books.apple.com/us/book/the-fellowship-of-the-ring/id1602695831?uo=4"
+    },
+    {
+      "title": "Dune",
+      "subtitle": "Frank Herbert",
+      "image": "/shelf/dune-book.jpg",
+      "url": "https://books.apple.com/us/book/dune/id597944491?uo=4"
+    },
+    {
+      "title": "The Creative Act",
+      "subtitle": "Rick Rubin",
+      "image": "/shelf/the-creative-act.jpg",
+      "url": "https://books.apple.com/us/book/the-creative-act/id1621808272?uo=4"
+    },
+    {
+      "title": "The Three-Body Problem",
+      "subtitle": "Cixin Liu & Ken Liu",
+      "image": "/shelf/the-three-body-problem.jpg",
+      "url": "https://books.apple.com/us/book/the-three-body-problem/id856893409?uo=4"
+    },
+    {
+      "title": "Steve Jobs",
+      "subtitle": "Walter Isaacson",
+      "image": "/shelf/steve-jobs.jpg",
+      "url": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+    }
+  ],
+  "movies": [
+    {
+      "title": "Interstellar",
+      "subtitle": "Christopher Nolan · 2014",
+      "image": "/shelf/interstellar.jpg",
+      "url": "https://www.themoviedb.org/movie/157336"
+    },
+    {
+      "title": "Inception",
+      "subtitle": "Christopher Nolan · 2010",
+      "image": "/shelf/inception.jpg",
+      "url": "https://www.themoviedb.org/movie/27205"
+    },
+    {
+      "title": "Dune",
+      "subtitle": "Denis Villeneuve · 2021",
+      "image": "/shelf/dune.jpg",
+      "url": "https://www.themoviedb.org/movie/438631"
+    },
+    {
+      "title": "Arrival",
+      "subtitle": "Denis Villeneuve · 2016",
+      "url": "https://www.themoviedb.org/movie/329865",
+      "image": "/shelf/arrival.jpg"
+    },
+    {
+      "title": "The Batman",
+      "subtitle": "Matt Reeves · 2022",
+      "url": "https://www.themoviedb.org/movie/414906",
+      "image": "/shelf/the-batman.jpg"
+    },
+    {
+      "title": "The Prestige",
+      "subtitle": "Christopher Nolan · 2006",
+      "url": "https://www.themoviedb.org/movie/1124",
+      "image": "/shelf/the-prestige.jpg"
+    },
+    {
+      "title": "Blade Runner 2049",
+      "subtitle": "Denis Villeneuve · 2017",
+      "image": "/shelf/blade-runner-2049.jpg",
+      "url": "https://www.themoviedb.org/movie/335984"
+    },
+    {
+      "title": "Oppenheimer",
+      "subtitle": "Christopher Nolan · 2023",
+      "image": "/shelf/oppenheimer.jpg",
+      "url": "https://www.themoviedb.org/movie/872585"
+    },
+    {
+      "title": "The Social Network",
+      "subtitle": "David Fincher · 2010",
+      "image": "/shelf/the-social-network.jpg",
+      "url": "https://www.themoviedb.org/movie/37799"
+    },
+    {
+      "title": "My Name Is Khan",
+      "subtitle": "Karan Johar · 2010",
+      "image": "/shelf/my-name-is-khan.jpg",
+      "url": "https://en.wikipedia.org/wiki/My_Name_Is_Khan"
+    },
+    {
+      "title": "Kal Ho Naa Ho",
+      "subtitle": "Nikkhil Advani · 2003",
+      "image": "/shelf/kal-ho-naa-ho.jpg",
+      "url": "https://en.wikipedia.org/wiki/Kal_Ho_Naa_Ho"
+    },
+    {
+      "title": "Swades",
+      "subtitle": "Ashutosh Gowariker · 2004",
+      "image": "/shelf/swades.jpg",
+      "url": "https://en.wikipedia.org/wiki/Swades"
+    },
+    {
+      "title": "Veer-Zaara",
+      "subtitle": "Yash Chopra · 2004",
+      "image": "/shelf/veer-zaara.jpg",
+      "url": "https://en.wikipedia.org/wiki/Veer-Zaara"
+    }
+  ],
+  "games": [
+    {
+      "title": "God of War",
+      "subtitle": "Santa Monica Studio",
+      "image": "/shelf/game-1593500.jpg",
+      "url": "https://store.steampowered.com/app/1593500/"
+    },
+    {
+      "title": "Cyberpunk 2077",
+      "subtitle": "CD Projekt Red",
+      "image": "/shelf/game-1091500.jpg",
+      "url": "https://store.steampowered.com/app/1091500/"
+    },
+    {
+      "title": "Elden Ring",
+      "subtitle": "FromSoftware",
+      "image": "/shelf/game-1245620.jpg",
+      "url": "https://store.steampowered.com/app/1245620/"
+    },
+    {
+      "title": "Sekiro: Shadows Die Twice",
+      "subtitle": "FromSoftware",
+      "image": "/shelf/game-814380.jpg",
+      "url": "https://store.steampowered.com/app/814380/"
+    },
+    {
+      "title": "The Witcher 3: Wild Hunt",
+      "subtitle": "CD Projekt Red",
+      "image": "/shelf/game-292030.jpg",
+      "url": "https://store.steampowered.com/app/292030/"
+    },
+    {
+      "title": "The Last of Us Part I",
+      "subtitle": "Naughty Dog",
+      "image": "/shelf/game-1888930.jpg",
+      "url": "https://store.steampowered.com/app/1888930/"
+    },
+    {
+      "title": "Red Dead Redemption 2",
+      "subtitle": "Rockstar Games",
+      "image": "/shelf/game-1174180.jpg",
+      "url": "https://store.steampowered.com/app/1174180/"
+    }
+  ]
+}

@@ -1,10 +1,9 @@
+import { GlassLink } from "@/components/common/GlassLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectPreview } from "@/components/project-preview";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { projects } from "@/lib/portfolio";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,11 +35,11 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
-      <SiteHeader />
-      <main id="main" tabIndex={-1} className="shell case-study">
-        <Link href="/#work" className="back-link">
+
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-10 [&_h1]:my-5 [&_h1]:text-5xl [&_h1]:italic [&_h1]:font-serif [&_h2]:mt-7 [&_h2]:text-2xl [&_h2]:font-serif [&_section]:my-5 [&_p]:my-3 [&_p]:text-muted-foreground [&_.tags]:flex [&_.tags]:gap-3 [&_.next-case]:flex [&_.next-case]:justify-between">
+        <GlassLink href="/#work" className="back-link">
           <ArrowLeft size={16} /> Selected work
-        </Link>
+        </GlassLink>
         <header className={`case-heading case-${project.theme}`}>
           <p className="eyebrow mono">
             <span className="section-number">{project.number} /</span>{" "}
@@ -73,7 +72,7 @@ export default async function CaseStudy({ params }: Props) {
               <span className="signal-dot" /> SAMPLE DATA
             </span>
           </div>
-          <ProjectPreview theme={project.theme} interactive />
+          <div className="prototype-frame"><ProjectPreview theme={project.theme} interactive /></div>
           <p className="prototype-note">
             Interactive reconstruction of the project for this portfolio.
           </p>
@@ -107,7 +106,7 @@ export default async function CaseStudy({ params }: Props) {
           <ArrowRight size={30} />
         </Link>
       </main>
-      <SiteFooter />
+
     </>
   );
 }

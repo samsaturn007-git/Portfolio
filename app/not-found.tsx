@@ -1,23 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { SiteHeader } from "@/components/site-header";
-
+import { Heading } from "@/components/common/Heading";
 export default function NotFound() {
-  return (
-    <>
-      <SiteHeader />
-      <main id="main" tabIndex={-1} className="shell case-study">
-        <p className="eyebrow mono">404 / PAGE MISSING</p>
-        <div className="case-heading">
-          <h1>
-            Off the map<span>.</span>
-          </h1>
-          <p>This page could not be found.</p>
-        </div>
-        <Link href="/" className="button button-primary">
-          <ArrowLeft size={17} /> Back to the portfolio
-        </Link>
-      </main>
-    </>
-  );
+ return <main id="main" className="mx-auto min-h-[50vh] w-full max-w-3xl px-4 py-12"><Heading as="h1">Page not found</Heading><Link href="/" className="mt-5 inline-block underline">Back to the portfolio</Link></main>;
 }

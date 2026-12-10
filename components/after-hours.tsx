@@ -9,8 +9,8 @@ const interests = [
     name: "Football",
     icon: Goal,
     label: "01 / THE TOUCHLINE",
-    title: "The beautiful game",
-    copy: "A pass, a run, a pocket of space. A match can change with one well-timed decision.",
+    title: "Madrid, in white",
+    copy: "The Bernabéu, a late cross, and number seven peeling away from his marker. My kind of match night.",
     color: "#d6f87e",
   },
   {
@@ -31,8 +31,8 @@ const interests = [
   },
 ] as const;
 
-export function AfterHours() {
-  const [selected, setSelected] = useState(0);
+export function AfterHours({initialIndex=0}:{initialIndex?:number} = {}) {
+  const [selected, setSelected] = useState(initialIndex);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
   const reduceMotion = useReducedMotion();
