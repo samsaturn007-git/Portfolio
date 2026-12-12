@@ -2,10 +2,18 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Disc3, ArrowUpRight } from "lucide-react";
-import { GlassButton } from "../liquid-glass/glass-button";
+import {
+  Disc3,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+} from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { Heading } from "../common/Heading";
 import shelves from "@/lib/shelves.json";
+
 export type Shelf = keyof typeof shelves;
 type Item = {
   title: string;
@@ -15,12 +23,233 @@ type Item = {
   detail?: string;
   preview?: string;
 };
-const names: Record<Shelf, string> = {
+const names = {
   music: "Music",
   books: "Books",
   movies: "Movies",
   games: "Games",
 };
+const destinations = {
+  music: "Apple Music",
+  books: "Open Library",
+  movies: "TMDB",
+  games: "Steam",
+};
+
+function Preview({
+  src,
+  onPlaying,
+}: {
+  src: string;
+  onPlaying: (value: boolean) => void;
+}) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const seek = useRef<HTMLInputElement>(null);
+  const graph = useRef<{
+    context: AudioContext;
+    analyser: AnalyserNode;
+  } | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    const el = audio.current;
+    return () => {
+      el?.pause();
+      void graph.current?.context.close();
+    };
+  }, []);
+  useEffect(() => {
+    const analyser = graph.current?.analyser;
+    const ctx = canvas.current?.getContext("2d");
+    if (!ctx || !analyser || !playing || reduced) return;
+    const bins = new Uint8Array(analyser.frequencyBinCount);
+    let frame = 0;
+    const draw = () => {
+      analyser.getByteFrequencyData(bins);
+      ctx.clearRect(0, 0, 240, 64);
+      ctx.fillStyle = "#d4c6ff";
+      for (let i = 0; i < 30; i++) {
+        const h = 4 + bins[Math.floor(Math.pow(100, i / 30))] * 0.22;
+        ctx.fillRect(i * 8, 32 - h / 2, 5, h);
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(frame);
+  }, [playing, reduced]);
+  async function toggle() {
+    const el = audio.current;
+    if (!el) return;
+    if (!el.paused) {
+      el.pause();
+      return;
+    }
+    try {
+      if (!graph.current && window.AudioContext) {
+        const context = new AudioContext();
+        const analyser = context.createAnalyser();
+        analyser.fftSize = 512;
+        context
+          .createMediaElementSource(el)
+          .connect(analyser)
+          .connect(context.destination);
+        graph.current = { context, analyser };
+      }
+      void graph.current?.context.resume();
+      await el.play();
+    } catch (error) {
+      if ((error as Error).name !== "AbortError") setFailed(true);
+    }
+  }
+  function change(value: boolean) {
+    setPlaying(value);
+    onPlaying(value);
+  }
+  return (
+    <>
+      <div className="preview-control">
+        <audio
+          ref={audio}
+          crossOrigin="anonymous"
+          preload="none"
+          src={src}
+          onLoadedMetadata={(e) => {
+            if (seek.current)
+              seek.current.max = String(e.currentTarget.duration);
+          }}
+          onTimeUpdate={(e) => {
+            if (seek.current)
+              seek.current.value = String(e.currentTarget.currentTime);
+          }}
+          onPlaying={() => change(true)}
+          onPause={() => change(false)}
+          onEnded={() => change(false)}
+          onError={() => {
+            change(false);
+            setFailed(true);
+          }}
+        />
+        {failed ? (
+          <span role="status">Preview unavailable</span>
+        ) : (
+          <button onClick={toggle}>
+            {playing ? <Pause size={16} /> : <Play size={16} />}
+            {playing ? "Pause" : "Preview"}
+          </button>
+        )}
+        <canvas
+          ref={canvas}
+          aria-hidden
+          width={240}
+          height={64}
+          hidden={!playing || !!reduced}
+        />
+      </div>
+      {!failed && (
+        <input
+          ref={seek}
+          type="range"
+          aria-label="Preview position in seconds"
+          min="0"
+          max="30"
+          step=".1"
+          defaultValue="0"
+          onChange={(e) => {
+            if (audio.current?.readyState)
+              audio.current.currentTime = e.currentTarget.valueAsNumber;
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function Feature({ item, section }: { item: Item; section: Shelf }) {
+  const [active, setActive] = useState(false);
+  const interactive = section === "books" || section === "games";
+  function focusCover(event: React.PointerEvent<HTMLButtonElement>) {
+    if (
+      section !== "games" ||
+      (event.type === "pointermove" && event.pointerType !== "mouse")
+    )
+      return;
+    const el = event.currentTarget;
+    const box = el.getBoundingClientRect();
+    el.style.setProperty(
+      "--x",
+      (100 * (event.clientX - box.left)) / box.width + "%",
+    );
+    el.style.setProperty(
+      "--y",
+      (100 * (event.clientY - box.top)) / box.height + "%",
+    );
+  }
+  const art = (
+    <Image
+      src={item.image}
+      alt=""
+      fill
+      sizes="(max-width:640px) 160px, 235px"
+    />
+  );
+  return (
+    <div className="feature" data-active={active}>
+      <Image className="wash" src={item.image} alt="" fill sizes="480px" />
+      <div className="exhibit">
+        {interactive ? (
+          <button
+            className="object"
+            aria-label={
+              section === "books" ? "Open book cover" : "Zoom game cover"
+            }
+            aria-pressed={active}
+            onClick={() => setActive(!active)}
+            onPointerDown={focusCover}
+            onPointerMove={focusCover}
+          >
+            {section === "books" && (
+              <span className="endpaper">
+                {item.title}
+                <small>{item.subtitle}</small>
+              </span>
+            )}
+            {art}
+          </button>
+        ) : (
+          <div className="object">
+            {section === "music" && <div className="record">{art}</div>}
+            {art}
+          </div>
+        )}
+      </div>
+      <div className="feature-copy">
+        <div aria-live="polite">
+          <h3>{item.title}</h3>
+          <p>{item.subtitle}</p>
+        </div>
+        {item.detail && <small>{item.detail}</small>}
+        {item.preview && <Preview src={item.preview} onPlaying={setActive} />}
+        {interactive && (
+          <button aria-pressed={active} onClick={() => setActive(!active)}>
+            {section === "books"
+              ? active
+                ? "Close cover"
+                : "Open cover"
+              : active
+                ? "Reset zoom"
+                : "Zoom cover"}
+          </button>
+        )}
+        <a href={item.url} target="_blank" rel="noopener noreferrer">
+          {destinations[section]} <ArrowUpRight size={15} />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function MediaShelf({
   initial = "music",
   standalone = false,
@@ -28,77 +257,26 @@ export function MediaShelf({
   initial?: Shelf;
   standalone?: boolean;
 }) {
-  const [section, setSection] = useState<Shelf>(initial),
-    [track, setTrack] = useState<Item | null>(null),
-    [failed, setFailed] = useState(false);
+  const [section, setSection] = useState<Shelf>(initial);
+  const [index, setIndex] = useState(0);
+  const strip = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   const entries: Item[] = shelves[section];
-  const viewport = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const el = viewport.current;
-    if (!el) return;
-    el.scrollLeft = 0;
-  }, [section]);
-  useEffect(() => {
-    const el = viewport.current;
-    if (!el || paused) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce), (hover: none), (max-width: 640px)");
-    const run = el.firstElementChild;
-    if (!run) return;
-    let period = run.getBoundingClientRect().width;
-    let visible = false, frame = 0, last = 0, position = el.scrollLeft;
-    let touching = false, hovered = false, resumeAt = 0;
-    const measure = new ResizeObserver(() => { period = run.getBoundingClientRect().width; });
-    measure.observe(run);
-    function tick(now: number) {
-      if (now >= resumeAt && period > 0) {
-        position = (position + Math.min(now - (last || now), 50) * 0.026) % period;
-        el!.scrollLeft = position;
-      } else {
-        position = el!.scrollLeft;
-      }
-      last = now;
-      frame = requestAnimationFrame(tick);
-    }
-    function sync() {
-      cancelAnimationFrame(frame);
-      last = 0;
-      position = el!.scrollLeft;
-      if (visible && !document.hidden && !motion.matches && !touching && !hovered && !el!.contains(document.activeElement))
-        frame = requestAnimationFrame(tick);
-    }
-    const events = new AbortController();
-    const options = { signal: events.signal, passive: true };
-    el.addEventListener("pointerenter", e => { hovered = e.pointerType === "mouse"; sync(); }, options);
-    el.addEventListener("pointerleave", () => { hovered = false; sync(); }, options);
-    el.addEventListener("focusin", sync, options);
-    el.addEventListener("focusout", () => queueMicrotask(() => { if (!events.signal.aborted) sync(); }), options);
-    el.addEventListener("touchstart", () => { touching = true; sync(); }, options);
-    const afterTouch = (e: TouchEvent) => {
-      touching = e.touches.length > 0;
-      resumeAt = performance.now() + 900;
-      sync();
-    };
-    el.addEventListener("touchend", afterTouch, options);
-    el.addEventListener("touchcancel", afterTouch, options);
-    el.addEventListener("scroll", () => {
-      if (performance.now() < resumeAt) resumeAt = performance.now() + 300;
-    }, options);
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
-    observer.observe(el);
-    motion.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      events.abort();
-      measure.disconnect();
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      motion.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [paused, section]);
+  function select(i: number) {
+    const next = (i + entries.length) % entries.length;
+    setIndex(next);
+    const list = strip.current;
+    if (list)
+      list.scrollTo({
+        left:
+          (list.children[next] as HTMLElement).offsetLeft -
+          list.clientWidth / 2 +
+          34,
+        behavior: reduced ? "instant" : "smooth",
+      });
+  }
   return (
-    <section className="media-shelf">
+    <section className={"media-shelf collection-" + section}>
       <Heading as={standalone ? "h1" : "h2"} Icon={<Disc3 />}>
         {standalone ? names[section] : "After hours"}
       </Heading>
@@ -106,101 +284,68 @@ export function MediaShelf({
         <div>
           {(Object.keys(names) as Shelf[]).map((key) =>
             standalone ? (
-              <GlassButton key={key} asChild size="sm" pull={false}><Link
-                href={"/" + key}
+              <Link
                 key={key}
-                aria-current={key === section ? "page" : undefined}
+                href={"/" + key}
+                aria-current={section === key ? "page" : undefined}
               >
                 {names[key]}
-              </Link></GlassButton>
+              </Link>
             ) : (
-              <GlassButton size="sm" pull={false}
+              <button
                 key={key}
                 aria-pressed={section === key}
                 onClick={() => {
                   setSection(key);
-                  setTrack(null);
+                  setIndex(0);
+                  strip.current?.scrollTo(0, 0);
                 }}
               >
                 {names[key]}
-              </GlassButton>
+              </button>
             ),
           )}
         </div>
-        <GlassButton className="carousel-motion" size="sm" pull={false} aria-pressed={paused} onClick={() => setPaused(!paused)}>
-          {paused ? "Resume sliding" : "Pause sliding"}
-        </GlassButton>
         {!standalone && (
           <Link
-            href={"/" + section}
             aria-label={"Open " + names[section] + " shelf"}
+            href={"/" + section}
           >
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={20} />
           </Link>
         )}
       </div>
-      <div ref={viewport} className={"shelf-carousel shelf-" + section} role="region" aria-label={names[section] + " carousel"} tabIndex={0}>
-        {[false, true].map((copy) => (
-        <div key={String(copy)} className="shelf-items shelf-run" aria-hidden={copy || undefined}>
-        {entries.map((item) => (
-          <article key={item.title}>
-            <a
-              href={item.url}
-              tabIndex={copy ? -1 : undefined}
-              className="shelf-art"
-              aria-label={"View " + item.title}
-            >
-              <Image
-                src={item.image}
-                alt={
-                  item.title +
-                  (section === "music"
-                    ? " album artwork"
-                    : section === "movies"
-                      ? " film poster"
-                      : section === "games" ? " game cover" : " book cover")
-                }
-                fill
-                sizes="(max-width:768px) 30vw, 240px"
-              />
-            </a>
-            <h3>
-              <a tabIndex={copy ? -1 : undefined} href={item.url}>{item.title}</a>
-            </h3>
-            <p>{item.subtitle}</p>
-            {item.preview && (
-              <button
-                tabIndex={copy ? -1 : undefined}
-                className="preview-button"
-                onClick={() => {
-                  setTrack(item);
-                  setFailed(false);
-                }}
-              >
-                ▷ Preview
-              </button>
-            )}
-          </article>
-        ))}
-        </div>))}
-      </div>
-      {track && (
-        <div className="shelf-player">
-          <strong>{track.title}</strong>
-          <span>{track.detail}</span>
-          {failed ? (
-            <a href={track.url}>Listen on Apple Music ↗</a>
-          ) : (
-            <audio
-              key={track.preview}
-              controls
-              autoPlay
-              src={track.preview}
-              onError={() => setFailed(true)}
-            />
-          )}
+      <div className="feature-stage">
+        <Feature
+          key={entries[index].image}
+          section={section}
+          item={entries[index]}
+        />
+        <div className="paging">
+          <button aria-label="Previous item" onClick={() => select(index - 1)}>
+            <ChevronLeft />
+          </button>
+          <span>
+            {index + 1} / {entries.length}
+          </span>
+          <button aria-label="Next item" onClick={() => select(index + 1)}>
+            <ChevronRight />
+          </button>
         </div>
-      )}
+      </div>
+      <div className="jacket-strip" ref={strip}>
+        {entries.map(({ title, image }, i) => (
+          <button
+            key={image}
+            aria-label={title}
+            title={title}
+            aria-pressed={index === i}
+            onClick={() => select(i)}
+          >
+            <Image src={image} alt="" fill sizes="72px" />
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

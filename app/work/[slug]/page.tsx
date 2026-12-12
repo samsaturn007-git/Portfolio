@@ -1,6 +1,8 @@
 import { GlassLink } from "@/components/common/GlassLink";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectPreview } from "@/components/project-preview";
@@ -35,12 +37,30 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
-
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-10 [&_h1]:my-5 [&_h1]:text-5xl [&_h1]:italic [&_h1]:font-serif [&_h2]:mt-7 [&_h2]:text-2xl [&_h2]:font-serif [&_section]:my-5 [&_p]:my-3 [&_p]:text-muted-foreground [&_.tags]:flex [&_.tags]:gap-3 [&_.next-case]:flex [&_.next-case]:justify-between">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto max-w-3xl px-4 py-10 [&_h1]:my-5 [&_h1]:text-5xl [&_h1]:italic [&_h1]:font-serif [&_h2]:text-2xl [&_h2]:font-serif [&_section]:my-5 [&_p]:my-3 [&_p]:text-muted-foreground [&_.tags]:flex [&_.tags]:gap-3 [&_.next-case]:flex [&_.next-case]:justify-between"
+      >
         <GlassLink href="/#work" className="back-link">
           <ArrowLeft size={16} /> Selected work
         </GlassLink>
-        <header className={`case-heading case-${project.theme}`}>
+        <header className="case-heading" data-theme-color={project.theme}>
+          <ViewTransition
+            name={"project-" + project.theme}
+            share="case-zoom"
+            default="none"
+          >
+            <div className="case-art">
+              <Image
+                src={"/projects/" + project.slug + ".png"}
+                alt={project.name + " interface preview"}
+                fill
+                sizes="(max-width: 768px) 100vw, 736px"
+                preload
+              />
+            </div>
+          </ViewTransition>
           <p className="eyebrow mono">
             <span className="section-number">{project.number} /</span>{" "}
             {project.type}
@@ -72,7 +92,9 @@ export default async function CaseStudy({ params }: Props) {
               <span className="signal-dot" /> SAMPLE DATA
             </span>
           </div>
-          <div className="prototype-frame"><ProjectPreview theme={project.theme} interactive /></div>
+          <div className="prototype-frame">
+            <ProjectPreview theme={project.theme} interactive />
+          </div>
           <p className="prototype-note">
             Interactive reconstruction of the project for this portfolio.
           </p>
@@ -106,7 +128,6 @@ export default async function CaseStudy({ params }: Props) {
           <ArrowRight size={30} />
         </Link>
       </main>
-
     </>
   );
 }

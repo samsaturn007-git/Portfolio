@@ -23,16 +23,19 @@ import type { Theme } from "@/lib/portfolio";
 const balances = [
   {
     range: "1W",
+    endpoint: 13,
     change: "+2.4% this week",
     path: "M0 76 C38 89 47 58 79 60 S121 72 151 48 177 42 201 49 226 35 257 43 282 37 302 22 327 28 352 13",
   },
   {
     range: "1M",
+    endpoint: 10,
     change: "+8.2% this month",
     path: "M0 92 C28 89 43 70 66 73 S102 86 127 64 155 62 177 58 211 67 237 42 273 49 294 27 326 38 352 10",
   },
   {
     range: "1Y",
+    endpoint: 8,
     change: "+24.6% this year",
     path: "M0 99 C34 108 42 83 73 85 S112 72 145 77 174 56 207 57 233 33 257 42 281 37 302 21 324 16 352 8",
   },
@@ -108,7 +111,9 @@ function Finance({ interactive }: { interactive: boolean }) {
             fill={`url(#${id})`}
           />
           <motion.path
-            initial={false}
+            initial={interactive && !reduceMotion ? { pathLength: 0 } : false}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
             animate={{ d: selected.path }}
             transition={{ duration: reduceMotion ? 0 : 0.32 }}
             stroke="#7459d5"
@@ -116,9 +121,17 @@ function Finance({ interactive }: { interactive: boolean }) {
             fill="none"
             vectorEffect="non-scaling-stroke"
           />
+          <motion.circle
+            cx="349"
+            r="3"
+            fill="#7459d5"
+            initial={false}
+            animate={{ cy: selected.endpoint }}
+            transition={{ duration: reduceMotion ? 0 : 0.32 }}
+          />
         </svg>
         <div className="finance-axis">
-          <span>START</span>
+          <span>{["7 DAYS AGO", "1 MONTH AGO", "1 YEAR AGO"][range]}</span>
           <span>NOW</span>
         </div>
         <div className="finance-tiles">
@@ -174,9 +187,17 @@ const layers = [
 function MapGraphic({
   mode,
   pins,
+  onSelect,
 }: {
   mode: string;
-  pins?: { x: number; y: number; color: string; active: boolean }[];
+  onSelect?: (name: string) => void;
+  pins?: {
+    name: string;
+    x: number;
+    y: number;
+    color: string;
+    active: boolean;
+  }[];
 }) {
   const id = useId();
   const layer = layers.find((item) => item.name === mode);
@@ -184,8 +205,8 @@ function MapGraphic({
     <svg
       className="map-graphic"
       viewBox="0 0 280 185"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
+      preserveAspectRatio={mode === "city" ? "none" : "xMidYMid slice"}
+      aria-hidden={!onSelect}
     >
       <defs>
         <pattern
@@ -268,8 +289,23 @@ function MapGraphic({
           />
         </g>
       ))}
-      {pins?.map(({ x, y, color, active }) => (
-        <g key={x}>
+      {pins?.map(({ name, x, y, color, active }) => (
+        <g
+          key={x}
+          className="sensor"
+          role={onSelect ? "button" : undefined}
+          tabIndex={onSelect ? 0 : undefined}
+          aria-label={name}
+          aria-pressed={active}
+          onClick={() => onSelect?.(name)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onSelect?.(name);
+            }
+          }}
+        >
+          <circle cx={x} cy={y} r="23" fill="transparent" />
           <circle
             cx={x}
             cy={y}
@@ -294,6 +330,12 @@ function MapGraphic({
 function Mobile({ interactive }: { interactive: boolean }) {
   const [layer, setLayer] = useState(0);
   const selected = layers[layer];
+  const reduced = useReducedMotion();
+  const [direction, setDirection] = useState(1);
+  function change(next: number) {
+    setDirection(next > layer ? 1 : -1);
+    setLayer(Math.min(layers.length - 1, Math.max(0, next)));
+  }
   return (
     <div className="phone-ui">
       <div className="phone-time">
@@ -307,20 +349,35 @@ function Mobile({ interactive }: { interactive: boolean }) {
         </span>
         <Compass size={15} />
       </div>
-      <div className="phone-map">
-        <MapGraphic mode={selected.name} />
-        <span className="map-location">
-          <MapPin size={9} /> Mumbai
-        </span>
-      </div>
-      <div
-        className="phone-summary"
-        aria-live={interactive ? "polite" : undefined}
+      <motion.div
+        key={selected.name}
+        className="phone-screen"
+        drag={interactive ? "x" : false}
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.26}
+        onDragEnd={(_, info) => {
+          if (Math.abs(info.offset.x) > 38)
+            change(layer - Math.sign(info.offset.x));
+        }}
+        initial={reduced ? false : { x: direction * 30, opacity: 0.5 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.22 }}
       >
-        <span>{selected.info}</span>
-        <strong>{selected.status}</strong>
-        <small>{selected.detail}</small>
-      </div>
+        <div className="phone-map">
+          <MapGraphic mode={selected.name} />
+          <span className="map-location">
+            <MapPin size={9} /> Mumbai
+          </span>
+        </div>
+        <div
+          className="phone-summary"
+          aria-live={interactive ? "polite" : undefined}
+        >
+          <span>{selected.info}</span>
+          <strong>{selected.status}</strong>
+          <small>{selected.detail}</small>
+        </div>
+      </motion.div>
       <div
         className="phone-tabs"
         role={interactive ? "group" : undefined}
@@ -332,7 +389,7 @@ function Mobile({ interactive }: { interactive: boolean }) {
               type="button"
               key={name}
               aria-pressed={layer === index}
-              onClick={() => setLayer(index)}
+              onClick={() => change(index)}
             >
               <Icon size={13} />
               {name}
@@ -398,13 +455,14 @@ function City({ interactive }: { interactive: boolean }) {
         <div className="city-map">
           <MapGraphic
             mode="city"
+            onSelect={interactive ? setActive : undefined}
             pins={visible.map((event) => ({
               ...event,
               active: event === selection,
             }))}
           />
           <span>
-            <Radio size={12} /> Sensor map
+            <Radio size={12} /> {selection.area}
           </span>
         </div>
         <div className="city-feed">
@@ -487,7 +545,9 @@ export function ProjectPreview({
       className={`project-art art-${theme}${interactive ? " interactive-art" : ""}`}
       aria-hidden={interactive ? undefined : true}
     >
-      {interactive && <span className="art-index mono">INTERACTIVE PROTOTYPE</span>}
+      {interactive && (
+        <span className="art-index mono">INTERACTIVE PROTOTYPE</span>
+      )}
       {theme === "finance" && <Finance interactive={interactive} />}
       {theme === "mobile" && <Mobile interactive={interactive} />}
       {theme === "city" && <City interactive={interactive} />}

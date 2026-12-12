@@ -11,8 +11,6 @@ import { SoundProvider } from "@/context/SoundContext";
 import { Background } from "@/components/home/PlasmaBackground";
 import { Navbar } from "@/components/common/Navbar";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
-import { AnalyticsPill } from "@/components/analytics/AnalyticsPill";
-import { Quote } from "@/components/common/Quote";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
 import { CursorPulse } from "@/components/common/CursorPulse";
 import { FlowerRails } from "@/components/common/FlowerRails";
@@ -20,6 +18,7 @@ import { Footer } from "@/components/common/Footer";
 import { OnekoCat } from "@/components/common/OnekoCat";
 import "./globals.css";
 import "./prototypes.css";
+import "./motion.css";
 
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const metadataOrigin = productionHost
@@ -64,8 +63,6 @@ export default function RootLayout({
             <Navbar />
             {children}
             <SwarmTrigger />
-            <AnalyticsPill />
-            <Quote />
             <Footer />
           </SoundProvider>
         </ThemeProvider>

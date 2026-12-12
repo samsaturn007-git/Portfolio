@@ -81,7 +81,11 @@ export const useThemeToggle = ({
         return;
       }
 
-      document.startViewTransition(applyTheme);
+      const styles = document.getElementById("theme-transition-styles");
+      const transition = document.startViewTransition(applyTheme);
+      void transition.finished.finally(() => {
+        if (styles?.textContent === animation.css) styles.remove();
+      });
     },
     [setTheme, variant, start, blur, updateStyles]
   );

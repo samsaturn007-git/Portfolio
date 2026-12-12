@@ -616,8 +616,7 @@
 .gallery-project:focus-visible {
   border-color: var(--muted-foreground);
 }
-.gallery-cover,
-.shelf-art {
+.gallery-cover {
   position: relative;
   display: block;
   overflow: hidden;
@@ -655,8 +654,7 @@
     serif;
   margin: 5px 0 9px;
 }
-.gallery-copy p,
-.shelf-items article p {
+.gallery-copy p {
   color: var(--muted-foreground);
   font-size: 13px;
   line-height: 1.55;
@@ -683,58 +681,6 @@
   aspect-ratio: auto;
   border: 0;
 }
-.shelf-items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 22px);
-}
-.shelf-art {
-  aspect-ratio: 2/3;
-  border-radius: 7px;
-  box-shadow: 0 4px 12px #0002;
-}
-.shelf-art img {
-  object-fit: cover;
-}
-.shelf-books img {
-  object-fit: contain;
-}
-.shelf-music .shelf-art {
-  aspect-ratio: 1;
-}
-.shelf-items h3 {
-  font-weight: 650;
-  margin-top: 9px;
-  line-height: 1.25;
-}
-.shelf-items article p {
-  margin: 4px 0;
-}
-.preview-button {
-  font-size: 12px;
-  padding: 4px 9px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-.shelf-player {
-  margin-top: 16px;
-  padding: 12px;
-  background: var(--muted);
-  border-radius: 10px;
-}
-.shelf-player strong,
-.shelf-player span {
-  font-size: 13px;
-  display: block;
-}
-.shelf-player audio {
-  margin-top: 8px;
-  width: 100%;
-  height: 38px;
-}
-.shelf-player a {
-  text-decoration: underline;
-}
 @media (max-width: 580px) {
   .gallery-grid {
     grid-template-columns: 1fr;
@@ -744,12 +690,6 @@
   }
   .gallery-list .gallery-cover {
     min-height: 90px;
-  }
-  .shelf-items h3 {
-    font-size: 14px;
-  }
-  .shelf-items article p {
-    font-size: 11px;
   }
   .gallery-controls button {
     padding: 6px;
@@ -794,16 +734,6 @@
   .project-toolbar button { padding-inline: 8px; }
 }
 
-.shelf-carousel { display: flex; overflow-x: auto; container-type: inline-size; overscroll-behavior-x: contain; }
-.shelf-carousel .shelf-run { display: flex; flex: none; gap: 16px; padding: 2px 16px 10px 2px; }
-.shelf-run article { flex: none; width: max(144px, calc((100cqw - 48px) / 3)); }
-.shelf-bar .carousel-motion { margin-left: auto; }
-.shelf-bar > div { border: 0; padding: 0; }
-.shelf-bar [data-glass-host] { border-radius: 100px; }
-@media (prefers-reduced-motion: reduce) {
-  .carousel-motion, .shelf-run[aria-hidden="true"] { display: none !important; }
-}
-
 .gallery-cover {
   --frame-color: color-mix(in srgb, var(--background) 85%, #9684d6);
   background: radial-gradient(ellipse at 75% 8%, #a996ce50, transparent 68%), var(--frame-color);
@@ -814,13 +744,6 @@
   filter: drop-shadow(0 5px 6px #19102538);
 }
 .gallery-list .gallery-cover img { padding: 6px; }
-/* The shelves share the calendar's outer alignment. */
-.media-shelf {
-  width: min(calc(100vw - 2rem), 70rem);
-  margin-inline-start: 50%;
-  transform: translateX(-50%);
-}
-.shelf-run article { width: clamp(144px, 23cqw, 255px); }
 .tool-atlas { margin-block: 3.5rem; }
 .tool-band { padding-block: 1rem; border-bottom: 1px solid var(--border); }
 .tool-band h3 { margin-bottom: .8rem; font: 500 .75rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
@@ -831,12 +754,8 @@
 .tool-band li:hover { border-color: var(--muted-foreground); }
 
 .shelf-bar { flex-wrap: wrap; }
-.shelf-bar > div { flex-wrap: wrap; }
+.shelf-bar > div { flex-wrap: wrap; border:0; padding:0; }
 @media (hover: none), (max-width: 640px), (prefers-reduced-motion: reduce) {
-  .shelf-bar .carousel-motion, .shelf-run[aria-hidden="true"] { display: none; }
-  .shelf-carousel { scroll-snap-type: x proximity; }
-  .shelf-run article { scroll-snap-align: start; }
-  .shelf-bar :is(button, a), .preview-button { min-height: 44px; }
   .shelf-bar > a { display: grid; place-items: center; width: 40px; }
 }
 @media (max-width: 640px) {
@@ -852,7 +771,6 @@
   .gallery-list .gallery-copy p { display: none; }
   .gallery-copy h3 svg { flex-shrink: 0; }
   .gallery-project:hover img { transform: none; }
-  .preview-button { padding-inline: 12px; }
 }
 @media (max-width: 475px) {
   .project-masthead { padding: 16px; }
@@ -865,9 +783,315 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-project { animation: project-in 240ms ease-out; }
-  .shelf-art:active { transform: scale(.97); }
-  .shelf-art { transition: transform 160ms ease; }
 }
 @keyframes project-in {
   from { opacity: .35; transform: translateY(6px); }
+}
+
+.media-shelf {
+  width: 100%;
+  margin: 3rem 0;
+  transform: none;
+}
+.media-shelf .shelf-bar > div {
+  gap: 3px;
+}
+.media-shelf .shelf-bar :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 24px;
+  font-weight: 600;
+}
+.media-shelf button {
+  cursor: pointer;
+}
+.feature-stage {
+  position: relative;
+  background: #181723;
+  color: white;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  isolation: isolate;
+  min-height: 380px;
+  padding: 32px 24px 64px;
+  gap: 18px;
+}
+.feature .wash {
+  z-index: -1;
+  object-fit: cover;
+  filter: blur(42px);
+  opacity: 0.34;
+  transform: scale(1.3);
+}
+.exhibit {
+  display: grid;
+  place-items: center;
+  perspective: 850px;
+}
+.object {
+  width: clamp(140px, 24vw, 188px);
+  position: relative;
+  aspect-ratio: 2/3;
+  box-shadow: 0 20px 35px #0005;
+  border-radius: 6px;
+}
+.object img,
+.jacket-strip img {
+  border-radius: inherit;
+  object-fit: cover;
+}
+.collection-music .object {
+  width: clamp(145px, 21vw, 185px);
+  aspect-ratio: 1;
+  translate: -14% 0;
+}
+.record {
+  position: absolute;
+  inset: 2%;
+  translate: 37% 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      transparent 16%,
+      #e5dfff45 22%,
+      transparent 32% 63%,
+      #f6efff38 76%,
+      transparent 82%
+    ),
+    repeating-radial-gradient(#15151a 0 2px, #2c2b32 3px 4px);
+  box-shadow:
+    0 0 0 1px #ffffff40,
+    0 12px 24px #0005;
+}
+.record img {
+  scale: 0.4;
+}
+.feature-copy {
+  min-width: 0;
+}
+.feature-copy h3 {
+  font:
+    italic clamp(34px, 4vw, 54px) / 1 "Instrument Serif",
+    Georgia,
+    serif;
+  text-wrap: balance;
+}
+.feature-copy input {
+  display: block;
+  accent-color: #d4c6ff;
+  height: 26px;
+  width: min(100%, 250px);
+  margin: 4px 0;
+}
+.feature-copy p {
+  font-size: 15px;
+  color: #eee;
+  margin: 10px 0 2px;
+}
+.feature-copy small {
+  font-size: 13px;
+  color: #ddd;
+}
+.feature-copy :is(a, button),
+.paging button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.feature-copy button,
+.paging button {
+  border-radius: 100px;
+  border: 1px solid #fff6;
+  background: #ffffff12;
+  padding-inline: 15px;
+}
+.feature-copy > button {
+  margin: 16px 12px 0 0;
+}
+.preview-control,
+.paging {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preview-control {
+  margin-top: 16px;
+}
+.preview-control canvas {
+  width: min(42%, 120px);
+  height: 32px;
+}
+.paging {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}
+.paging button {
+  width: 44px;
+  padding: 0;
+}
+.paging svg {
+  width: 17px;
+}
+.jacket-strip {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  padding: 12px 4px;
+  gap: 10px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+.jacket-strip button {
+  position: relative;
+  flex: none;
+  width: 66px;
+  aspect-ratio: 2/3;
+  scroll-snap-align: center;
+  border-radius: 6px;
+  opacity: 0.7;
+}
+.collection-music .jacket-strip button {
+  aspect-ratio: 1;
+}
+.jacket-strip button:is([aria-pressed="true"], :focus-visible, :hover) {
+  opacity: 1;
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+.collection-books .object {
+  transform-style: preserve-3d;
+}
+.endpaper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #d1c6ac, #fff8e1 20%);
+  display: grid;
+  align-content: center;
+  padding: 14px;
+  color: #302721;
+  border-radius: 5px;
+  font:
+    italic 22px "Instrument Serif",
+    serif;
+}
+.endpaper small {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  margin-top: 1rem;
+}
+.collection-books .object img {
+  transform-origin: left;
+  backface-visibility: hidden;
+}
+.collection-books [data-active="true"] .object img {
+  transform: rotateY(-80deg);
+}
+.collection-games .object {
+  overflow: hidden;
+}
+.collection-games .object img {
+  transform-origin: var(--x, 50%) var(--y, 50%);
+}
+.collection-games [data-active="true"] .object img {
+  scale: 1.75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feature-copy {
+    animation: jacket-in 0.38s ease-out;
+  }
+  .collection-music .object {
+    transition: translate 0.4s ease;
+  }
+  .collection-music [data-active="true"] .object {
+    translate: -27% 0;
+  }
+  .collection-music [data-active="true"] .record {
+    translate: 57% 0;
+  }
+  .record {
+    transition: translate 0.4s ease;
+    animation: spin-disc 6s linear infinite paused;
+  }
+  [data-active="true"] .record {
+    animation-play-state: running;
+  }
+  .collection-movies .object {
+    animation: film-in 0.65s cubic-bezier(0.18, 0.78, 0.3, 1);
+  }
+  .object img {
+    transition:
+      transform 0.55s ease,
+      scale 0.3s ease;
+  }
+  .collection-games .object img {
+    transition:
+      scale 0.32s ease,
+      transform-origin 0.12s linear;
+  }
+}
+@keyframes spin-disc {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes jacket-in {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+}
+@keyframes film-in {
+  from {
+    clip-path: inset(42% 0);
+    transform: scale(1.15);
+    opacity: 0.35;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 640px) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+    padding: 32px 14px 74px;
+  }
+  .feature-copy h3 {
+    font-size: 32px;
+  }
+  .preview-control,
+  .paging {
+    justify-content: center;
+  }
+  .feature-copy input {
+    margin-inline: auto;
+  }
+  .paging {
+    left: 16px;
+  }
+  .collection-music .object {
+    width: min(155px, 46vw);
+  }
+  .collection-music .feature {
+    min-height: 470px;
+  }
+  .media-shelf .shelf-bar > div :is(button, a) {
+    padding-inline: 4px;
+  }
 }

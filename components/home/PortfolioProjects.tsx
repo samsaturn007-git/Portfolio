@@ -27,6 +27,7 @@ const engineering: GalleryProject[] = [
 export function PortfolioProjects() {
   const productCards = projects.map((p) => ({
     name: p.name,
+    theme: p.theme,
     category: p.type,
     description: p.summary,
     tags: [...p.tags],

@@ -1,13 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 import type { MotionValue } from "motion/react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 import { GlassLayer } from "../liquid-glass/glass-layer";
 import { navItems } from "@/config/common";
@@ -29,6 +35,10 @@ type DockItemProps = {
 
 const DockItem = ({ mouseX, children, href, label }: DockItemProps) => {
   const pathname = usePathname();
+  const active =
+    pathname === href ||
+    (href === "/projects" && pathname.startsWith("/work/"));
+  const reduced = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -69,11 +79,21 @@ const DockItem = ({ mouseX, children, href, label }: DockItemProps) => {
           <Link
             href={href}
             aria-label={label}
-            aria-current={pathname === href ? "page" : undefined}
+            aria-current={
+              active ? (pathname === href ? "page" : "location") : undefined
+            }
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             className={itemClassName}
           >
+            {active && (
+              <motion.span
+                className="dock-marker"
+                aria-hidden
+                layoutId={reduced ? undefined : "active-page"}
+                transition={{ type: "spring", stiffness: 410, damping: 34 }}
+              />
+            )}
             {children}
           </Link>
         ) : (
@@ -96,16 +116,39 @@ const DockItem = ({ mouseX, children, href, label }: DockItemProps) => {
 };
 
 const Navbar = () => {
+  const [compact, setCompact] = useState(false);
+  const reduced = useReducedMotion();
+  const pathname = usePathname();
+  useEffect(() => {
+    setCompact(false);
+    if (reduced) return;
+    let anchor = window.scrollY;
+    const update = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y > 80 && Math.abs(y - anchor) < 32) return;
+      setCompact(y > 80 && y > anchor);
+      anchor = y;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [pathname, reduced]);
   const mouseX = useMotionValue(Number.POSITIVE_INFINITY);
 
   return (
     <motion.nav
       onPointerMove={(event) => {
-        if (event.pointerType === "mouse" && !matchMedia("(prefers-reduced-motion: reduce)").matches) mouseX.set(event.clientX);
+        if (
+          event.pointerType === "mouse" &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          mouseX.set(event.clientX);
       }}
       onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
-      layout
-      transition={{ layout: springConfig }}
+      data-compact={compact}
+      onFocusCapture={() => setCompact(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setCompact(false);
+      }}
       data-glass-host=""
       aria-label="Main navigation"
       className="portfolio-dock fixed bottom-4 left-1/2 z-999 flex h-14 w-max -translate-x-1/2 scale-85 items-center gap-3 rounded-3xl bg-white p-2 text-neutral-900 shadow-sm ring ring-neutral-200 md:bottom-8 md:scale-100 dark:bg-neutral-800 dark:text-neutral-100 dark:ring-neutral-700"

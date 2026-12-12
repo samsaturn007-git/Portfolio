@@ -45,7 +45,7 @@ export const projects = [
     design:
       "The reconstruction pairs a readable map with a single card for the active layer. Each tab changes both the map and the information card, so location and status stay connected.",
     interaction:
-      "Switch between routes, air quality, and alerts to explore the map.",
+      "Swipe across the phone or tap a tab to explore routes, air quality, and alerts.",
     theme: "mobile",
   },
   {
@@ -66,7 +66,7 @@ export const projects = [
     design:
       "The reconstruction puts the map and event queue side by side. Status filters narrow the view while the map keeps the location of each event visible.",
     interaction:
-      "Filter the event queue by status and select an event to locate it on the map.",
+      "Tap a sensor to highlight its event, or filter the queue and select an event to locate it.",
     theme: "city",
   },
 ] as const;

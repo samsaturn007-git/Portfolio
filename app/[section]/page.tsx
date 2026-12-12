@@ -5,7 +5,7 @@ import { PortfolioProjects } from "@/components/home/PortfolioProjects";
 import "./../matchday.css";
 import { Experience } from "@/components/home/Experience";
 import { Tools } from "@/components/home/Tools";
-import { SkillsCarousel } from "@/components/home/SkillsCarousel";
+import Insights from "@/components/home/InsightCard";
 import {
   Journal,
   Recognition,
@@ -17,6 +17,7 @@ import { AfterHours } from "@/components/after-hours";
 import { ContactForm } from "@/components/contact-form";
 
 const sections = [
+  "analytics",
   "projects",
   "resume",
   "contact",
@@ -43,6 +44,14 @@ export default async function Page({
   const { section } = await params;
   let content;
   switch (section) {
+    case "analytics":
+      content = (
+        <>
+          <Heading as="h1">Site analytics</Heading>
+          <Insights />
+        </>
+      );
+      break;
     case "projects":
       content = (
         <>
@@ -55,9 +64,19 @@ export default async function Page({
         <>
           <div className="resume-toolbar">
             <Heading as="h1">{profile.name} · Résumé</Heading>
-            <GlassLink href="/Samuel_Dsouza_Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</GlassLink>
+            <GlassLink
+              href="/Samuel_Dsouza_Resume.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Open PDF ↗
+            </GlassLink>
           </div>
-          <iframe className="resume-viewer" src="/Samuel_Dsouza_Resume.pdf#view=FitH" title="Samuel Dsouza’s résumé" />
+          <iframe
+            className="resume-viewer"
+            src="/Samuel_Dsouza_Resume.pdf#view=FitH"
+            title="Samuel Dsouza’s résumé"
+          />
         </>
       );
       break;
@@ -68,7 +87,7 @@ export default async function Page({
       content = <Tools />;
       break;
     case "setup":
-      content = <SkillsCarousel />;
+      content = <Tools />;
       break;
     case "contact":
       content = (
