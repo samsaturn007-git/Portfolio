@@ -73,7 +73,7 @@ const LiquidHoverPreview = () => {
 
   const handleEnter = (key: CardKey, e: React.MouseEvent<HTMLSpanElement>) => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
 
     const cRect = container.getBoundingClientRect();
     const wRect = e.currentTarget.getBoundingClientRect();

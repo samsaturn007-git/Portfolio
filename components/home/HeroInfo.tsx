@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import Link from "next/link";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { instrumentSerif } from "@/config/font";
 import { heroConfig } from "@/config/hero";
@@ -20,20 +20,21 @@ import LiquidHoverPreview from "./LiquidHoverPreview";
 
 export const HeroInfo = () => {
   const { name, socialLinks, professions } = heroConfig;
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (!professions.length) return;
+    if (reduceMotion || !professions.length) return;
 
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % professions.length);
     }, 2000);
 
     return () => clearInterval(interval);
-  }, [professions.length]);
+  }, [professions.length, reduceMotion]);
 
   return (
-    <div className="mt-5 md:mt-20">
+    <div className="mt-5 flex flex-col md:mt-20">
       <Reveal delay={0.3}>
         <div className="flex items-center justify-center gap-3 md:justify-start">
           <h1
@@ -63,20 +64,18 @@ export const HeroInfo = () => {
             Full Stack Developer
           </span>
           &{" "}
-          <span className="relative mt-3 inline-grid h-[1.5em] min-w-[11ch] text-left align-bottom font-medium text-neutral-900 md:mt-0 md:h-auto dark:text-neutral-100">
+          <span className="relative mx-auto mt-2 grid w-fit md:mx-0 md:inline-grid h-[1.5em] min-w-[11ch] text-left align-bottom font-medium text-neutral-900 md:mt-0 md:h-auto dark:text-neutral-100">
             {professions.map((profession, i) => (
               <motion.span
                 key={profession}
+                aria-hidden={index !== i}
                 initial={false}
                 animate={{
                   opacity: index === i ? 1 : 0,
-                  filter: index === i ? "blur(0px)" : "blur(4px)",
                   y: index === i ? 0 : 5,
                 }}
                 transition={{ duration: 0.3 }}
-                className={`col-start-1 row-start-1 whitespace-nowrap ${
-                  index === i ? "relative" : "pointer-events-none absolute"
-                }`}
+                className="col-start-1 row-start-1 whitespace-nowrap text-center md:text-left"
               >
                 {profession}
               </motion.span>
@@ -84,13 +83,19 @@ export const HeroInfo = () => {
           </span>
         </p>
       </Reveal>
-      <Reveal delay={0.4}>
+      <Reveal className="order-last md:order-none" delay={0.4}>
         <LiquidHoverPreview />
       </Reveal>
 
       <Reveal delay={0.5}>
         <TooltipProvider>
-          <div className="my-3 flex w-fit items-center justify-center gap-2 md:justify-start">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-1 md:my-3 md:justify-start">
+            <a
+              href="#work"
+              className="mr-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background motion-safe:transition-transform active:scale-95 md:hidden"
+            >
+              View projects <span aria-hidden="true">↓</span>
+            </a>
             {socialLinks.map((item) => {
               const Icon = item.icon;
 
@@ -102,7 +107,7 @@ export const HeroInfo = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={item.name}
-                      className="flex size-8 items-center justify-center" />} >
+                      className="flex size-11 items-center justify-center" />} >
                       <Icon className="size-7 text-[#909092]" />
                   </TooltipTrigger>
 

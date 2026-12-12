@@ -635,24 +635,10 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
     100% { transform: translate(16px, -38px) scale(.7) rotate(28deg); opacity: 0; }
   }
 }
-@media (max-width: 850px) {
-  .flower-rail {
-    --vine-width: clamp(55px, 15vw, 76px);
-    filter: drop-shadow(0 0 .7px currentColor);
-  }
-  .rail-left { --vine-art: url("/assets/agapanthus-vine.svg#mobile-blue"); }
-  .rail-right { --vine-art: url("/assets/agapanthus-vine.svg#mobile-red"); }
-  .rail-left { left: -4px; mask-image: linear-gradient(90deg, black 68%, transparent); }
-  .rail-right { right: -4px; mask-image: linear-gradient(90deg, black 68%, transparent); }
-}
 @media (prefers-reduced-motion: reduce) {
   .flower-ribbon { animation: none; }
   .rail-left, .horse-meadow .flower-spray:first-child { --vine-art: url("/assets/agapanthus-vine.svg#still-blue"); }
   .rail-right, .horse-meadow .flower-spray:last-child { --vine-art: url("/assets/agapanthus-vine.svg#still-red"); }
-}
-@media (max-width: 850px) and (prefers-reduced-motion: reduce) {
-  .rail-left { --vine-art: url("/assets/agapanthus-vine.svg#mobile-still-blue"); }
-  .rail-right { --vine-art: url("/assets/agapanthus-vine.svg#mobile-still-red"); }
 }
 .horse-meadow { position: absolute; inset: auto 3% 5%; display: flex; justify-content: space-between; pointer-events: none; }
 .flower-spray {
@@ -668,5 +654,69 @@ portfolio-dock { background: color-mix(in srgb, var(--background) 78%, transpare
   .flower-rail {
     translate: var(--pull, 0px) 0;
     transition: translate 200ms ease-out, filter 240ms ease;
+  }
+}
+
+.portfolio-dock [aria-current="page"] {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--background) 65%, #a996ce);
+}
+
+@media (max-width: 850px) {
+  .flower-rails { display: none; }
+}
+
+@media (hover: none) {
+  .site-plasma {
+    background: radial-gradient(ellipse at 85% 5%, var(--sk-accent), transparent 68%),
+                linear-gradient(155deg, var(--sk-hue-deep), var(--sk-hue-900));
+  }
+}
+
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .portfolio-dock {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: min(372px, 100% - 16px);
+    scale: 1;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .portfolio-dock > div:first-of-type { flex: 6; gap: 0; }
+  .portfolio-dock > div:first-of-type > div,
+  .portfolio-dock > div:last-child { flex: 1 1 0; min-width: 0; }
+  .portfolio-dock :is(a, button) { width: 100%; height: 44px; }
+  .portfolio-dock a { box-shadow: none; }
+  .portfolio-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .resume-toolbar { flex-wrap: wrap; }
+  .contact-composition { min-height: clamp(300px, 92vw, 450px); }
+  .github-section { overflow-wrap: anywhere; }
+}
+
+@media (hover: none), (max-width: 640px), (prefers-reduced-motion: reduce) {
+  .skills-strip { overflow-x: auto; padding-block: 1rem; overscroll-behavior-x: contain; }
+  .skills-strip .animate-marquee, .testimonial-marquee-track { animation: none; }
+  .skills-strip .absolute, .skills-strip .animate-marquee > [aria-hidden],
+  .testimonial-marquee-track > [aria-hidden="true"] { display: none; }
+  .testimonial-marquee-track, .testimonial-marquee-track > div { width: 100%; flex-wrap: wrap; }
+  .testimonial-marquee article { flex: 1 1 15rem; padding: 1rem; border-bottom: 1px dashed var(--border); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-dock a:active { transform: scale(.94); }
+  .portfolio-dock a { transition: transform 140ms ease, background-color 180ms ease; }
+}
+
+@media (max-width: 767px) {
+  main form :is(input, textarea) { font-size: 16px; }
+  .case-meta .tags { flex-wrap: wrap; }
+  .case-heading h1 { font-size: clamp(2.2rem, 10vw, 3rem); overflow-wrap: anywhere; }
+  .next-case { flex-wrap: wrap; gap: 1rem; }
+  #work { scroll-margin-top: 1rem; }
+  .prototype-frame .finance-heading { flex-wrap: wrap; }
+  .prototype-frame .interactive-art :is(.finance-ranges, .city-filters) button {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .75rem;
   }
 }

@@ -13,6 +13,7 @@ declare global {
 export function OnekoCat() {
   useEffect(() => {
     if (!catConfig.enabled || window.__ONEKO_LOADED__) return;
+    if (matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
 
     window.__ONEKO_LOADED__ = true;
 

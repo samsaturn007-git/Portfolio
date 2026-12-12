@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Pause, Play } from "lucide-react";
 
 export function RonaldoFilm({
@@ -7,18 +7,42 @@ export function RonaldoFilm({
 }: {
   video: RefObject<HTMLVideoElement | null>;
 }) {
+  const button = useRef<HTMLButtonElement>(null);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const el = video.current;
     if (!el) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let wantsPlayback = !motion.matches;
     const sync = () => {
-      if (motion.matches) el.pause();
+      if (!visible || document.hidden || !wantsPlayback) el.pause();
       else void el.play().catch(() => {});
     };
-    sync();
-    motion.addEventListener("change", sync);
-    return () => motion.removeEventListener("change", sync);
+    const preference = () => {
+      wantsPlayback = !motion.matches;
+      sync();
+    };
+    const toggle = () => {
+      wantsPlayback = el.paused;
+      sync();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(el);
+    const control = button.current;
+    control?.addEventListener("click", toggle);
+    motion.addEventListener("change", preference);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      control?.removeEventListener("click", toggle);
+      motion.removeEventListener("change", preference);
+      document.removeEventListener("visibilitychange", sync);
+      el.pause();
+    };
   }, [video]);
   return (
     <>
@@ -42,14 +66,9 @@ export function RonaldoFilm({
         · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
       </span>
       <button
-        className="absolute top-3 left-3 rounded-full bg-black/65 p-2 text-white"
+        className="absolute top-2 left-2 grid size-11 place-items-center rounded-full bg-black/65 p-2 text-white"
         aria-label={playing ? "Pause header clip" : "Play header clip"}
-        onClick={() => {
-          const el = video.current;
-          if (!el) return;
-          if (el.paused) void el.play().catch(() => {});
-          else el.pause();
-        }}
+        ref={button}
       >
         {playing ? <Pause size={14} /> : <Play size={14} />}
       </button>

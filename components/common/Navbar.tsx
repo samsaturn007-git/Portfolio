@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 import type { MotionValue } from "motion/react";
@@ -27,6 +28,7 @@ type DockItemProps = {
 };
 
 const DockItem = ({ mouseX, children, href, label }: DockItemProps) => {
+  const pathname = usePathname();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -67,6 +69,7 @@ const DockItem = ({ mouseX, children, href, label }: DockItemProps) => {
           <Link
             href={href}
             aria-label={label}
+            aria-current={pathname === href ? "page" : undefined}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             className={itemClassName}
@@ -97,7 +100,9 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      onMouseMove={(event) => mouseX.set(event.clientX)}
+      onPointerMove={(event) => {
+        if (event.pointerType === "mouse" && !matchMedia("(prefers-reduced-motion: reduce)").matches) mouseX.set(event.clientX);
+      }}
       onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
       layout
       transition={{ layout: springConfig }}

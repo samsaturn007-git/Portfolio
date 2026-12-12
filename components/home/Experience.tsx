@@ -58,15 +58,11 @@ const Experience = () => {
                           aria-expanded={isExpanded}
                           aria-label={`Toggle ${item.post} details`}
                           onClick={() => toggleExperience(item.id)}
-                          className="rounded-md p-1 text-neutral-400 transition hover:bg-neutral-800 hover:text-white"
+                          className="grid size-11 shrink-0 place-items-center rounded-md text-neutral-500 sm:size-8 transition hover:bg-neutral-800 hover:text-white"
                         >
                           <ChevronDown
                             size={16}
-                            className={`transition-transform duration-200 group-hover:opacity-100 ${
-                              isExpanded
-                                ? "rotate-180 opacity-100"
-                                : "opacity-0"
-                            }`}
+                            className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
                           />
                         </button>
                       </div>
@@ -81,7 +77,7 @@ const Experience = () => {
                     </p>
                   </div>
 
-                  <p className="mt-3 text-sm leading-6 text-neutral-400">
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
                     {item.description}
                   </p>
 
@@ -97,13 +93,13 @@ const Experience = () => {
                             <span
                               key={name}
                               title={name}
-                              className="group/icon border-border bg-muted/50 text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-0 rounded-md border border-dashed px-2 py-2 text-sm font-medium transition-all duration-300 ease-out outline-none hover:scale-[1.03] hover:gap-1.5 hover:shadow-sm focus-visible:gap-1.5 focus-visible:ring-2 focus-visible:ring-offset-2"
+                              className="border-border bg-muted/50 text-foreground hover:bg-muted focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-md border border-dashed px-2 py-2 text-sm font-medium transition-all duration-300 ease-out outline-none hover:scale-[1.03] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2"
                             >
                               <span className="flex size-5 shrink-0 items-center justify-center">
                                 <Icon />
                               </span>
 
-                              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover/icon:max-w-24 group-hover/icon:opacity-100">
+                              <span className="whitespace-nowrap">
                                 {name}
                               </span>
                             </span>

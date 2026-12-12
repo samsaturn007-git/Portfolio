@@ -102,6 +102,7 @@ export function Background({ speed = "slow", grain = false, className, children,
   useEffect(() => {
     const canvas = canvasRef.current;
     const el = host.current;
+    if (matchMedia("(hover: none)").matches) return;
     const gl = canvas?.getContext("webgl", { antialias: false, premultipliedAlpha: false });
     if (!canvas || !el || !gl) return;
 
@@ -125,7 +126,6 @@ export function Background({ speed = "slow", grain = false, className, children,
     const uniforms = { res: u("uRes"), time: u("uTime"), colours: ["uC0", "uC1", "uC2", "uC3"].map(u) };
 
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const touch = matchMedia("(hover: none) and (pointer: coarse)");
     const rate = (RATE[speed] ?? RATE.slow);
     let current = readColours(el);
     let target = current;
@@ -133,10 +133,9 @@ export function Background({ speed = "slow", grain = false, className, children,
     let last = performance.now();
     let visible = true;
     let frame = 0;
-    let scrollTimer = 0;
 
     const resize = () => {
-      const dpr = Math.min(1, (touch.matches ? 320 : 640) / Math.max(el.clientWidth, el.clientHeight, 1));
+      const dpr = Math.min(1, 640 / Math.max(el.clientWidth, el.clientHeight, 1));
       canvas.width = Math.max(1, Math.round(el.clientWidth * dpr));
       canvas.height = Math.max(1, Math.round(el.clientHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -158,21 +157,12 @@ export function Background({ speed = "slow", grain = false, className, children,
       else frame = 0;
     };
     const wake = () => {
-      if (!frame && !scrollTimer && visible && !document.hidden) {
+      if (!frame && visible && !document.hidden) {
         last = performance.now();
         frame = requestAnimationFrame(draw);
       }
     };
 
-    // Keep the last cloud frame on screen throughout touch scrolling and momentum.
-    const onScroll = () => {
-      if (!touch.matches || motion.matches || speed === "still") return;
-      cancelAnimationFrame(frame);
-      frame = 0;
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => { scrollTimer = 0; wake(); }, 140);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
     motion.addEventListener("change", wake);
     const sizes = new ResizeObserver(() => {
       resize();
@@ -197,8 +187,6 @@ export function Background({ speed = "slow", grain = false, className, children,
     wake();
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(scrollTimer);
-      window.removeEventListener("scroll", onScroll);
       motion.removeEventListener("change", wake);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);

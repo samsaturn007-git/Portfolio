@@ -15,11 +15,12 @@ const SkillsCarousel = () => {
         Tech Stack
       </Heading>
 
-      <div className="group relative w-full overflow-hidden py-8">
+      <div className="skills-strip group relative w-full overflow-hidden py-8">
         <div className="animate-marquee flex w-max items-center gap-3">
           {skills.map(({ name, icon: Icon }, index) => (
             <div
               key={`${name}-${index}`}
+              aria-hidden={index >= mySkills.length || undefined}
               className="flex h-10 w-fit shrink-0 items-center gap-2 rounded-full border border-neutral-300 bg-neutral-100 px-4 text-sm font-medium whitespace-nowrap text-neutral-500 transition-transform duration-200 dark:border-neutral-200/10 dark:bg-neutral-900"
             >
               <span className="flex size-5 shrink-0 items-center justify-center [&>svg]:size-full">

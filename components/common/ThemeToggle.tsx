@@ -60,6 +60,10 @@ export const useThemeToggle = ({
 
   const changeTheme = useCallback(
     (nextTheme: "light" | "dark") => {
+      if (matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches) {
+        setTheme(nextTheme);
+        return;
+      }
       const animation = createAnimation(variant, start, blur);
       updateStyles(animation.css);
 

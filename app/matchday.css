@@ -829,3 +829,45 @@
 .tool-band li span { display: grid; place-items: center; width: 36px; height: 36px; }
 .tool-band li :is(svg,img) { width: 32px; height: 32px; object-fit: contain; }
 .tool-band li:hover { border-color: var(--muted-foreground); }
+
+.shelf-bar { flex-wrap: wrap; }
+.shelf-bar > div { flex-wrap: wrap; }
+@media (hover: none), (max-width: 640px), (prefers-reduced-motion: reduce) {
+  .shelf-bar .carousel-motion, .shelf-run[aria-hidden="true"] { display: none; }
+  .shelf-carousel { scroll-snap-type: x proximity; }
+  .shelf-run article { scroll-snap-align: start; }
+  .shelf-bar :is(button, a), .preview-button { min-height: 44px; }
+  .shelf-bar > a { display: grid; place-items: center; width: 40px; }
+}
+@media (max-width: 640px) {
+  .shelf-bar { gap: 4px; }
+  .shelf-bar > div { flex: 1; }
+  .shelf-bar > div :is(button, a) { flex: 1; padding-inline: 5px; }
+  .project-toolbar button { min-height: 44px; }
+  .project-toolbar [aria-label="Project layout"] button { width: 44px; }
+  .project-toolbar > div { flex-wrap: wrap; }
+  .gallery-copy p { font-size: 15px; }
+  .gallery-list .gallery-project { grid-template-columns: 25% minmax(0,1fr); }
+  .gallery-list h3 { font-size: 24px; overflow-wrap: anywhere; }
+  .gallery-list .gallery-copy p { display: none; }
+  .gallery-copy h3 svg { flex-shrink: 0; }
+  .gallery-project:hover img { transform: none; }
+  .preview-button { padding-inline: 12px; }
+}
+@media (max-width: 475px) {
+  .project-masthead { padding: 16px; }
+  .project-heading { margin-bottom: 14px; }
+  .project-toolbar [aria-label="Project category"] { flex: 1 0 100%; }
+  .project-toolbar [aria-label="Project category"] button { flex: auto; padding-inline: 5px; font-size: 12px; }
+  .project-toolbar [aria-label="Project layout"] { position: absolute; right: 16px; top: 10px; }
+  .project-heading { display: block; padding-right: 96px; }
+  .project-heading h2 { font-size: clamp(26px, 7vw, 32px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-project { animation: project-in 240ms ease-out; }
+  .shelf-art:active { transform: scale(.97); }
+  .shelf-art { transition: transform 160ms ease; }
+}
+@keyframes project-in {
+  from { opacity: .35; transform: translateY(6px); }
+}

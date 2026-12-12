@@ -322,17 +322,17 @@ const Github = () => {
 
   return (
     <Container className="github-section space-y-6">
-      <div className="mt-5 mb-1 flex items-end justify-between md:items-center">
-        <Heading as="h2" className="flex items-center gap-2">
+      <div className="mt-5 mb-1 flex flex-wrap items-center justify-between gap-x-3">
+        <Heading as="h2" className="my-0 flex items-center gap-2">
           <GithubSvg className="size-7" />
-          Github Activity
+          GitHub Activity
         </Heading>
 
         <Link
           href={gitSrc}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative inline-flex items-center gap-1 text-[12px] font-medium md:text-lg"
+          className="group relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-sm font-medium md:text-lg"
         >
           <span className="relative">
             View Profile
@@ -348,7 +348,7 @@ const Github = () => {
           <b>{username}</b>&apos;s {subtitle}
         </p>
 
-        <div className="text-right">
+        <div className="md:text-right">
           <WakaTimeData />
         </div>
       </div>

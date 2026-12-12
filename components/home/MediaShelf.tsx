@@ -42,7 +42,7 @@ export function MediaShelf({
   useEffect(() => {
     const el = viewport.current;
     if (!el || paused) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = matchMedia("(prefers-reduced-motion: reduce), (hover: none), (max-width: 640px)");
     const run = el.firstElementChild;
     if (!run) return;
     let period = run.getBoundingClientRect().width;

@@ -133,7 +133,7 @@ export function Background({ speed = "slow", grain = false, className, children,
     const u = (name: string) => gl.getUniformLocation(program, name);
     const uniforms = { res: u("uRes"), time: u("uTime"), colours: ["uC0", "uC1", "uC2", "uC3"].map(u) };
 
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches;
     const rate = reduced ? 0 : (RATE[speed] ?? RATE.slow);
     let current = readColours(el);
     let target = current;
